@@ -27,7 +27,7 @@ GtExplainerElementContext >> addValidator: aModel [
 GtExplainerElementContext >> allExplanationChildrenWithModel: aModel do: aBlock [
 	| children |
 	children := self element
-		allChildrenBreadthFirstSelect: [ :child | child explainer isExplanation and: [child explainer model = aModel ]].
+		allChildrenBreadthFirstSelect: [ :child | child explainer isExplanation and: [child explainer model sameContentAs: aModel ]].
 	children do: aBlock.
 ]
 
@@ -35,7 +35,7 @@ GtExplainerElementContext >> allExplanationChildrenWithModel: aModel do: aBlock 
 GtExplainerElementContext >> allTargetChildrenWithModel: aModel do: aBlock [
 	| children |
 	children := self element
-		allChildrenBreadthFirstSelect: [ :child | child explainer isTarget and: [child explainer model = aModel ]].
+		allChildrenBreadthFirstSelect: [ :child | child explainer isTarget and: [child explainer model sameContentAs: aModel ]].
 	children do: aBlock.
 ]
 
@@ -63,7 +63,7 @@ GtExplainerElementContext >> element: anObject [
 { #category : #accessing }
 GtExplainerElementContext >> firstExplanationChildWithModel: aModel do: aBlock [
 	^ self element 
-		allChildrenBreadthFirstDetect: [ :child | child explainer isExplanation and: [ child explainer model = aModel ] ] 
+		allChildrenBreadthFirstDetect: [ :child | child explainer isExplanation and: [ child explainer model sameContentAs: aModel ] ] 
 		ifFound: aBlock
 ]
 
@@ -83,7 +83,7 @@ GtExplainerElementContext >> firstExplanationHolderParent [
 { #category : #accessing }
 GtExplainerElementContext >> firstTargetChildWithModel: aModel do: aBlock [
 	^ self element 
-		allChildrenBreadthFirstDetect: [ :child | child explainer isTarget and: [ child explainer model = aModel ] ] 
+		allChildrenBreadthFirstDetect: [ :child | child explainer isTarget and: [ child explainer model sameContentAs: aModel ] ] 
 		ifFound: aBlock
 ]
 

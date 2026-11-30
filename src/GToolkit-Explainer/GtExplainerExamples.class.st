@@ -4,6 +4,37 @@ Class {
 	#category : #'GToolkit-Explainer-Examples'
 }
 
+{ #category : #examples }
+GtExplainerExamples >> explanationAndTargetWithNamesOfBothKinds [
+	"A target marked with a String name (as the variable link stylers do) and an explanation with a Symbol model are linked"
+
+	<gtExample>
+	<return: #BlElement>
+	| container target explanation foundTargets foundExplanations |
+	container := BlElement new.
+	container explainer isExplanationHolder: true.
+	target := BlElement new.
+	target explainer
+		isTarget: true;
+		model: 'aContact'.
+	explanation := BlElement new.
+	explanation explainer
+		isExplanation: true;
+		model: #aContact.
+	container addChildren: {target. explanation}.
+	foundTargets := OrderedCollection new.
+	explanation explainer firstExplanationHolderParent explainer
+		allTargetChildrenWithModel: explanation explainer model
+		do: [ :each | foundTargets add: each ].
+	self assert: foundTargets asArray equals: {target}.
+	foundExplanations := OrderedCollection new.
+	container explainer
+		allExplanationChildrenWithModel: target explainer model
+		do: [ :each | foundExplanations add: each ].
+	self assert: foundExplanations asArray equals: {explanation}.
+	^ container
+]
+
 { #category : #accessing }
 GtExplainerExamples >> inspectorContainerElement [
 	<gtExample>
