@@ -1,7 +1,7 @@
 {
 	"repositories" : {
-		"github://feenkcom/Brick/src" : "v0.9.214",
-		"github://feenkcom/gt4pharo/src" : "v0.7.398",
+		"github://feenkcom/Brick/src" : "v0.9.215",
+		"github://feenkcom/gt4pharo/src" : "v0.7.399",
 		"github://feenkcom/gtoolkit-examples/src" : "v0.8.160"
 	}
 }
