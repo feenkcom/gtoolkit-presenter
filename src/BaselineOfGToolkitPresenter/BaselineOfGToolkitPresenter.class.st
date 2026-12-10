@@ -10,10 +10,10 @@ BaselineOfGToolkitPresenter >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'Brick' with: [
-				spec repository: 'github://feenkcom/Brick:v0.9.213/src' ].
+				spec repository: 'github://feenkcom/Brick:v0.9.214/src' ].
 		spec
 			baseline: 'GToolkit4Pharo' with: [
-				spec repository: 'github://feenkcom/gt4pharo:v0.7.397/src' ].
+				spec repository: 'github://feenkcom/gt4pharo:v0.7.398/src' ].
 		spec
 			baseline: 'GToolkitExamplesCommandLine' with: [
 				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.160/src' ].
