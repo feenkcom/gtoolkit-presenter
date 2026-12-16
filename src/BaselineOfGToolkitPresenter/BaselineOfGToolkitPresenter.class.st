@@ -13,7 +13,7 @@ BaselineOfGToolkitPresenter >> baseline: spec [
 				spec repository: 'github://feenkcom/Brick:v0.9.226/src' ].
 		spec
 			baseline: 'GToolkit4Pharo' with: [
-				spec repository: 'github://feenkcom/gt4pharo:v0.7.413/src' ].
+				spec repository: 'github://feenkcom/gt4pharo:v0.7.414/src' ].
 		spec
 			baseline: 'GToolkitExamplesCommandLine' with: [
 				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.162/src' ].
