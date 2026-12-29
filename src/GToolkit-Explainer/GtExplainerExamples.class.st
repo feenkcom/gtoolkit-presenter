@@ -13,6 +13,7 @@ GtExplainerExamples >> explanationAndTargetWithNamesOfBothKinds [
 	| container target explanation foundTargets foundExplanations |
 	container := BlElement new.
 	container explainer isExplanationHolder: true.
+	container constraintsDo: [:c | c horizontal matchParent. c vertical matchParent ].
 	target := BlElement new.
 	target explainer
 		isTarget: true;
@@ -193,15 +194,11 @@ GtExplainerExamples >> oneTarget [
 GtExplainerExamples >> playgroundExplanationText [
 	<gtExample>
 	<return: #BlRunRopedText>
-	| text |
-	text := 'The playground is where you script.
+	^ 'The playground is where you script.
 		
 It comes with snippets, and each snippet can be independently evaluated or '
-			asRopedText , ('inspected' asRopedText glamorousExplanationFor: #inspect)
-			, ' and the result is shown on an inspector to the right.' asRopedText.
-	^ text
-		glamorousRegularFont;
-		foreground: Color black
+		asRopedText , ('inspected' asRopedText glamorousExplanationFor: #inspect)
+		, ' and the result is shown on an inspector to the right.' asRopedText
 ]
 
 { #category : #example }
@@ -211,7 +208,7 @@ GtExplainerExamples >> playgroundWithPreview [
 	| container inspectorContainer subject editor inspectButton inspectActionMarker scripter |
 	inspectorContainer := BrHorizontalPane new
 			matchParent;
-			background: Color white;
+			background: BlTheme default default contentBackground;
 			margin: (BlInsets all: 10);
 			aptitude: BrShadowAptitude.
 
